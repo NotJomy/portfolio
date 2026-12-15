@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T00:00:00.000Z",
+  "title": "Design System: CV web · Jonathan Gaviria Ocampo",
+  "extensions": {
+    "colorMeta": {
+      "ink-950": {
+        "role": "neutral",
+        "displayName": "Ciruela tinta",
+        "canonical": "#0d0a12",
+        "tonalRamp": ["#0d0a12", "#141019", "#191420", "#1f1829", "#33283f", "#5b4b6b", "#8c7f9c", "#d9d2e3"]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Crema",
+        "canonical": "#f7efe6",
+        "tonalRamp": ["#2a241f", "#4d4239", "#7a6b5e", "#b3a399", "#dccfc2", "#f7efe6", "#fbf6f0", "#fffdfa"]
+      },
+      "honey": {
+        "role": "primary",
+        "displayName": "Miel de lámpara",
+        "canonical": "#ffb86b",
+        "tonalRamp": ["#2e1b09", "#5c3410", "#8f5417", "#c27a22", "#e79a45", "#ffb86b", "#ffd1a1", "#ffe9d2"]
+      },
+      "peach": {
+        "role": "primary",
+        "displayName": "Durazno de ventana",
+        "canonical": "#ff8f73",
+        "tonalRamp": ["#32140d", "#5e2618", "#8f3c25", "#c25b3c", "#ee7a5a", "#ff8f73", "#ffb7a3", "#ffe0d6"]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Menta de estado",
+        "canonical": "#8fe0c8",
+        "tonalRamp": ["#0e2a24", "#1a4d41", "#2a7564", "#4ba28d", "#6fc7b1", "#8fe0c8", "#bdf0e2", "#e3faf4"]
+      },
+      "violet": {
+        "role": "tertiary",
+        "displayName": "Violeta de bokeh",
+        "canonical": "#d79bff",
+        "tonalRamp": ["#22122e", "#3f2257", "#62388a", "#8753b8", "#ae75e0", "#d79bff", "#e9c6ff", "#f7e9ff"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Solo el nombre en el hero." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de sección." },
+      "title": { "displayName": "Title", "purpose": "Institución, proyectos, semestre." },
+      "lead": { "displayName": "Lead", "purpose": "Párrafo de perfil." },
+      "body": { "displayName": "Body", "purpose": "Texto corriente, descripciones y botones." },
+      "label": { "displayName": "Label", "purpose": "Etiquetas de grupo de habilidades." }
+    },
+    "shadows": [
+      { "name": "card", "value": "inset 0 1px 0 rgba(255, 240, 220, 0.07), 0 24px 60px -32px rgba(0, 0, 0, 0.75)", "purpose": "Tarjetas de sección y proyectos." },
+      { "name": "hero-card", "value": "inset 0 1px 0 rgba(255, 238, 214, 0.12), 0 34px 80px -34px rgba(0, 0, 0, 0.85), 0 0 80px -30px rgba(255, 160, 96, 0.35)", "purpose": "Ficha académica del hero." },
+      { "name": "primary-glow", "value": "0 14px 34px -14px rgba(255, 154, 114, 0.75)", "purpose": "Botón primario en reposo; 0 18px 42px -14px rgba(255, 154, 114, 0.9) en hover." },
+      { "name": "topbar", "value": "0 18px 50px -24px rgba(0, 0, 0, 0.8)", "purpose": "Barra superior en píldora." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Microinteracciones CSS de botones y tarjetas." },
+      { "name": "hero-intro", "value": "0.5s–0.95s, power3.out / power4.out", "purpose": "Timeline de entrada del hero; una sola vez." },
+      { "name": "reveal", "value": "0.8s, power3.out, once, start top 88%", "purpose": "Aparición de secciones al hacer scroll." },
+      { "name": "marquee", "value": "34s linear, xPercent -50, timeScale 0.25 en hover", "purpose": "Cinta de áreas de interés." },
+      { "name": "project-tilt", "value": "0.5s power2.out, ±1.6°, perspective 1100px", "purpose": "Inclinación suave de tarjetas de proyecto con puntero fino." },
+      { "name": "scroll-to", "value": "0.95s power3.inOut", "purpose": "Desplazamiento a anclas." }
+    ],
+    "breakpoints": [
+      { "name": "brand", "value": "1100px" },
+      { "name": "nav", "value": "960px" },
+      { "name": "grids", "value": "760px" },
+      { "name": "mobile", "value": "640px" },
+      { "name": "compact", "value": "430px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal cálida (Hablemos, correo del pie).",
+      "html": "<a class=\"ds-btn-primary\" href=\"mailto:jona.gavi2004@gmail.com\"><span>Hablemos</span><span aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 22px; border: 1px solid transparent; border-radius: 999px; background: linear-gradient(135deg, #ffc684, #ff9a72); color: #2a1608; font-family: Manrope, system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; line-height: 1.2; text-decoration: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 14px 34px -14px rgba(255, 154, 114, 0.75); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease; } .ds-btn-primary:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 18px 42px -14px rgba(255, 154, 114, 0.9); } .ds-btn-primary:focus-visible { outline: 2px solid #ffb86b; outline-offset: 3px; } .ds-btn-primary:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acción secundaria sobre el fondo oscuro (Ver proyectos, GitHub).",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#proyectos\"><span>Ver proyectos</span><span aria-hidden=\"true\">↓</span></a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 22px; border: 1px solid rgba(247, 239, 230, 0.18); border-radius: 999px; background: rgba(247, 239, 230, 0.04); color: #f7efe6; font-family: Manrope, system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; line-height: 1.2; text-decoration: none; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, border-color 0.25s ease; } .ds-btn-ghost:hover { transform: translateY(-2px); background: rgba(247, 239, 230, 0.09); border-color: rgba(255, 184, 107, 0.45); color: #fff8f0; } .ds-btn-ghost:focus-visible { outline: 2px solid #ffb86b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Language Switch",
+      "kind": "nav",
+      "description": "Conmutador segmentado ES / EN con aria-pressed.",
+      "html": "<div class=\"ds-lang\" role=\"group\" aria-label=\"Idioma\"><button class=\"ds-lang-option\" type=\"button\" aria-pressed=\"true\">ES</button><button class=\"ds-lang-option\" type=\"button\" aria-pressed=\"false\">EN</button></div>",
+      "css": ".ds-lang { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid rgba(247, 239, 230, 0.1); border-radius: 999px; background: rgba(247, 239, 230, 0.06); } .ds-lang-option { min-height: 34px; padding: 7px 11px; border: 0; border-radius: 999px; background: transparent; color: #b3a399; font-family: Manrope, system-ui, sans-serif; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; cursor: pointer; } .ds-lang-option[aria-pressed=\"true\"] { background: linear-gradient(135deg, rgba(255, 195, 132, 0.95), rgba(255, 154, 114, 0.95)); color: #2a1608; box-shadow: 0 4px 12px -4px rgba(255, 154, 114, 0.6); } .ds-lang-option:hover { color: #f7efe6; } .ds-lang-option:focus-visible { outline: 2px solid #ffb86b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Tecnologías, habilidades e intereses.",
+      "html": "<span class=\"ds-chip\">React</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; padding: 6px 12px; border: 1px solid rgba(247, 239, 230, 0.1); border-radius: 999px; background: rgba(247, 239, 230, 0.055); color: #dccfc2; font-family: Manrope, system-ui, sans-serif; font-size: 0.8rem; font-weight: 500; line-height: 1.4; white-space: nowrap; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; } .ds-chip:hover { background: rgba(255, 184, 107, 0.08); border-color: rgba(255, 184, 107, 0.4); color: #f7efe6; }"
+    },
+    {
+      "name": "Topbar Pill",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "Barra sticky con marca, navegación, idioma y PDF.",
+      "html": "<header class=\"ds-topbar\"><span class=\"ds-mark\">JG</span><nav class=\"ds-nav\"><a class=\"ds-nav-link is-active\" href=\"#proyectos\">Proyectos</a><a class=\"ds-nav-link\" href=\"#habilidades\">Habilidades</a></nav></header>",
+      "css": ".ds-topbar { display: flex; align-items: center; gap: 18px; padding: 8px 10px 8px 12px; border: 1px solid rgba(247, 239, 230, 0.1); border-radius: 999px; background: rgba(20, 16, 25, 0.66); box-shadow: inset 0 1px 0 rgba(255, 240, 220, 0.07), 0 18px 50px -24px rgba(0, 0, 0, 0.8); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); } .ds-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #ffd7a6, #ff9d70 75%); color: #2a1608; font-family: 'Bricolage Grotesque', Manrope, sans-serif; font-size: 0.85rem; font-weight: 700; } .ds-nav { display: flex; gap: 2px; } .ds-nav-link { position: relative; padding: 8px 12px; border-radius: 999px; color: #b3a399; font-family: Manrope, system-ui, sans-serif; font-size: 0.84rem; font-weight: 500; text-decoration: none; } .ds-nav-link:hover { background: rgba(247, 239, 230, 0.06); color: #f7efe6; } .ds-nav-link.is-active { color: #f7efe6; } .ds-nav-link.is-active::after { content: ''; position: absolute; bottom: 2px; left: 50%; width: 4px; height: 4px; border-radius: 50%; background: #ffb86b; box-shadow: 0 0 10px rgba(255, 184, 107, 0.9); transform: translateX(-50%); }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "description": "Tarjeta de proyecto con foco que sigue al puntero.",
+      "html": "<article class=\"ds-project\"><h3 class=\"ds-project-name\">VuelaVuela</h3><p class=\"ds-project-desc\">Aplicación web para la gestión de una aerolínea ficticia.</p><span class=\"ds-chip\">React</span></article>",
+      "css": ".ds-project { position: relative; padding: 30px; overflow: hidden; border: 1px solid rgba(247, 239, 230, 0.1); border-radius: 30px; background: linear-gradient(180deg, rgba(34, 26, 46, 0.78), rgba(22, 17, 31, 0.86)); box-shadow: inset 0 1px 0 rgba(255, 240, 220, 0.07), 0 24px 60px -32px rgba(0, 0, 0, 0.75); } .ds-project::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(560px circle at var(--mx, 70%) var(--my, 0%), rgba(255, 184, 107, 0.16), transparent 62%); opacity: 0; transition: opacity 0.35s ease; pointer-events: none; } .ds-project:hover::before { opacity: 1; } .ds-project-name { margin: 0; color: #f7efe6; font-family: 'Bricolage Grotesque', Manrope, sans-serif; font-size: 1.85rem; font-weight: 600; letter-spacing: -0.025em; } .ds-project-desc { max-width: 68ch; margin: 8px 0 20px; color: #b3a399; font-family: Manrope, system-ui, sans-serif; font-size: 0.96rem; line-height: 1.65; }"
+    },
+    {
+      "name": "Hero Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Ficha académica de vidrio cálido en la primera pantalla.",
+      "html": "<aside class=\"ds-hero-card\"><p class=\"ds-hero-school\">Universidad Tecnológica de Pereira</p><p class=\"ds-hero-program\">Ingeniería en Sistemas y Computación</p><div class=\"ds-hero-highlight\"><strong>Décimo semestre</strong><span>2022 – Actualidad</span></div></aside>",
+      "css": ".ds-hero-card { position: relative; padding: 26px; overflow: hidden; border: 1px solid rgba(255, 214, 170, 0.16); border-radius: 30px; background: linear-gradient(158deg, rgba(64, 43, 52, 0.72) 0%, rgba(31, 24, 42, 0.82) 42%, rgba(20, 16, 28, 0.9) 100%); box-shadow: inset 0 1px 0 rgba(255, 238, 214, 0.12), 0 34px 80px -34px rgba(0, 0, 0, 0.85), 0 0 80px -30px rgba(255, 160, 96, 0.35); -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%); } .ds-hero-school { margin: 0; color: #f7efe6; font-family: 'Bricolage Grotesque', Manrope, sans-serif; font-size: 0.98rem; font-weight: 600; } .ds-hero-program { margin: 2px 0 22px; color: #b3a399; font-family: Manrope, system-ui, sans-serif; font-size: 0.82rem; } .ds-hero-highlight { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid rgba(255, 184, 107, 0.18); border-radius: 18px; background: rgba(255, 184, 107, 0.09); color: #f7efe6; font-family: 'Bricolage Grotesque', Manrope, sans-serif; } .ds-hero-highlight span { color: #b3a399; font-family: Manrope, system-ui, sans-serif; font-size: 0.8rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Estudio nocturno cálido",
+    "overview": "La hoja de vida se lee como una mesa de trabajo junto a una ventana al anochecer: un fondo de ciruela casi negro, luces ámbar y durazno que flotan como ventanas lejanas, y una tipografía grande, amable y con carácter que hace que el nombre sea lo primero que se recuerda. El mundo es oscuro, pero no tecnológico: no hay neón azul, ni rejillas de tarjetas grises, ni brillos fríos. La calidez viene de la luz (miel, durazno) y de un contrapunto de menta reservado para el estado profesional y los idiomas.\n\nEl movimiento es parte de la atmósfera, no un espectáculo: un campo de luciérnagas WebGL derivando lentamente detrás del contenido, un intro de una sola vez con el nombre que emerge desde su propia línea, revelados suaves al bajar y una marquesina quieta para las áreas de interés. Todo el contenido existe desde el primer render; las animaciones solo lo acompañan y desaparecen por completo con `prefers-reduced-motion`.\n\nEl papel es un modo de primera clase: la misma página se imprime en A4 claro, en dos páginas, sin fondo, sin granulación, sin animaciones y sin botones de interfaz. La versión impresa es la que se envía a una postulación; la web es la que se comparte por enlace.",
+    "keyCharacteristics": [
+      "Fondo ciruela-carbón con tres halos radiales cálidos fijos y un campo de bokeh Three.js.",
+      "Nombre en Bricolage Grotesque que ocupa la primera pantalla; segunda línea en miel.",
+      "Superficies de vidrio cálido con radio amplio, brillo interior y sombra profunda.",
+      "Miel y durazno para la acción; menta solo para disponibilidad, idiomas y el punto final del progreso.",
+      "Impresión A4 clara y legible como ciudadano de primera clase."
+    ],
+    "rules": [
+      { "name": "The One Warm Light Rule", "body": "El acento cálido (miel → durazno) pertenece a lo que el visitante debe hacer o recordar: el apellido, la acción primaria, el PDF. La menta nunca compite con él.", "section": "colors" },
+      { "name": "The Paper Is Light Rule", "body": "En impresión los tokens oscuros desaparecen por completo: fondo blanco, tinta `#111`, azul `#1f4fa3` para acentos estructurales y grises `#ccc`/`#ddd` para bordes. Ningún color del mundo nocturno se imprime.", "section": "colors" }
+    ],
+    "dos": [
+      "Do mantener el nombre como elemento más grande de la primera pantalla, con la segunda línea en `#ffb86b` sobre `#0d0a12`.",
+      "Do usar `#ffb86b` y `#ff8f73` solo para acciones, foco, iconos y la luz del nombre; usar `#8fe0c8` con moderación (disponibilidad, idiomas).",
+      "Do conservar `src/data/cv.js` como única fuente de verdad bilingüe; los textos de interfaz nuevos viven en `sections.es` / `sections.en`.",
+      "Do dejar el contenido visible sin JavaScript y con `prefers-reduced-motion`; las animaciones son `gsap.from`/`fromTo` con `once: true` en revelados.",
+      "Do verificar cada cambio visual con capturas a 1440×900 y 390×844 y con un PDF A4 de 2 páginas en ambos idiomas.",
+      "Do usar las fuentes autoalojadas `/fonts/bricolage-grotesque-*.woff2` y `/fonts/manrope-*.woff2` con `font-display: swap`."
+    ],
+    "donts": [
+      "Don't usar degradados en texto (`background-clip: text`), neón azul, glassmorphism frío ni tarjetas grises planas.",
+      "Don't añadir eyebrows en mayúsculas sobre los títulos de sección ni iconos con emoji.",
+      "Don't inventar métricas, logros, URLs o afirmaciones que no estén en `src/data/cv.js` o en el CV original.",
+      "Don't usar barras de acento lateral en tarjetas ni hover que desplace el propio elemento en lugar de su contenido.",
+      "Don't romper la paridad de impresión: sin `.backdrop`, `.grain`, barra superior, barra de progreso, acciones del hero ni CTA del pie en `@media print`; sin estados ocultos por animaciones.",
+      "Don't subir el DPR del canvas por encima de 1.6 ni renderizar con la pestaña oculta."
+    ]
+  }
+}

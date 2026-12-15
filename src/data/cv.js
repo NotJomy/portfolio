@@ -147,11 +147,27 @@ export const interests = {
 };
 
 export const languages = [
-  { name: { es: "Inglés", en: "English" }, level: "B1" },
+  {
+    name: { es: "Español", en: "Spanish" },
+    level: { es: "Nativo", en: "Native" },
+  },
+  {
+    name: { es: "Inglés", en: "English" },
+    level: { es: "B1", en: "B1" },
+  },
 ];
 
 export const sections = {
   es: {
+    nav: {
+      profile: "Perfil",
+      education: "Educación",
+      projects: "Proyectos",
+      skills: "Habilidades",
+      interests: "Intereses",
+      languages: "Idiomas",
+    },
+    menuLabel: "Secciones del CV",
     profile: "Perfil",
     education: "Educación",
     projects: "Proyectos académicos",
@@ -159,10 +175,32 @@ export const sections = {
     interests: "Áreas de interés",
     languages: "Idiomas",
     languageSwitch: "Idioma",
+    availability: "En búsqueda de prácticas profesionales",
+    heroCtaPrimary: "Hablemos",
+    heroCtaSecondary: "Ver proyectos",
+    downloadPdf: "Descargar PDF",
+    printAria: "Imprimir o guardar como PDF",
+    viewGithub: "Ver GitHub",
+    cardLabel: "Ficha académica",
+    cardLanguagesLabel: "Idiomas",
+    footerTitle: "¿Hablamos?",
+    footerSub:
+      "Estoy buscando dónde realizar mis prácticas profesionales. Escríbeme y con gusto conversamos.",
+    footerNote: "Hecho con React, GSAP y Three.js",
+    backToTop: "Volver arriba",
     description:
       "Hoja de vida de Jonathan Gaviria Ocampo, estudiante de Ingeniería en Sistemas y Computación.",
   },
   en: {
+    nav: {
+      profile: "Profile",
+      education: "Education",
+      projects: "Projects",
+      skills: "Skills",
+      interests: "Interests",
+      languages: "Languages",
+    },
+    menuLabel: "CV sections",
     profile: "Profile",
     education: "Education",
     projects: "Academic projects",
@@ -170,6 +208,19 @@ export const sections = {
     interests: "Areas of interest",
     languages: "Languages",
     languageSwitch: "Language",
+    availability: "Looking for an internship",
+    heroCtaPrimary: "Let's talk",
+    heroCtaSecondary: "View projects",
+    downloadPdf: "Download PDF",
+    printAria: "Print or save as PDF",
+    viewGithub: "View GitHub",
+    cardLabel: "Academic card",
+    cardLanguagesLabel: "Languages",
+    footerTitle: "Shall we talk?",
+    footerSub:
+      "I'm looking for an internship where I can grow. Send me a message and I'd be glad to talk.",
+    footerNote: "Built with React, GSAP and Three.js",
+    backToTop: "Back to top",
     description:
       "CV of Jonathan Gaviria Ocampo, Systems and Computer Engineering student at Universidad Tecnológica de Pereira.",
   },

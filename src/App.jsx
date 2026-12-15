@@ -1,8 +1,31 @@
-import { useEffect, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
+import Backdrop from './components/Backdrop'
 import Header from './components/Header'
+import Marquee from './components/Marquee'
 import ProjectCard from './components/ProjectCard'
 import Section from './components/Section'
 import SkillGroup from './components/SkillGroup'
+import {
+  ArrowDownIcon,
+  ArrowRightIcon,
+  ArrowUpIcon,
+  CompassIcon,
+  FolderIcon,
+  GitHubIcon,
+  GlobeIcon,
+  GraduationIcon,
+  LayersIcon,
+  MailIcon,
+  PhoneIcon,
+  PinIcon,
+  PlaneIcon,
+  ScissorsIcon,
+  SparkIcon,
+  UserIcon,
+} from './components/Icons'
 import {
   education,
   interests,
@@ -13,8 +36,11 @@ import {
   skillGroups,
 } from './data/cv'
 
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
+
 const STORAGE_KEY = 'cv-lang'
 const SUPPORTED = new Set(['es', 'en'])
+const PROJECT_MARKS = [<PlaneIcon size={24} />, <ScissorsIcon size={24} />]
 
 function readInitialLang() {
   const fromUrl = new URLSearchParams(window.location.search).get('lang')
@@ -33,8 +59,11 @@ function readInitialLang() {
 export default function App() {
   const [lang, setLang] = useState(readInitialLang)
   const copy = sections[lang]
+  const rootRef = useRef(null)
+  const firstRender = useRef(true)
 
-  useEffect(() => {
+  // Idioma: documento, almacenamiento, URL y meta descripción.
+  useLayoutEffect(() => {
     document.documentElement.lang = lang
 
     try {
@@ -56,72 +85,443 @@ export default function App() {
       ?.setAttribute('content', copy.description)
   }, [lang, copy.description])
 
+  // Movimiento: intro del hero, revelados al hacer scroll, marquesina y
+  // navegación activa. Todo respeta prefers-reduced-motion.
+  useLayoutEffect(() => {
+    const root = rootRef.current
+    if (!root) return undefined
+
+    const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+    const onClick = (event) => {
+      const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null
+      if (!link || !root.contains(link)) return
+
+      const href = link.getAttribute('href')
+      if (!href || href === '#') return
+
+      const target = root.querySelector(href)
+      if (!target) return
+
+      event.preventDefault()
+      const offset = window.innerWidth > 940 ? 100 : 88
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset)
+
+      if (reduceQuery.matches) {
+        window.scrollTo(0, top)
+      } else {
+        gsap.to(window, {
+          scrollTo: { y: top, autoKill: true },
+          duration: 0.95,
+          ease: 'power3.inOut',
+        })
+      }
+      window.history.replaceState(null, '', href)
+    }
+
+    root.addEventListener('click', onClick)
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        start: 'top -24',
+        end: 'max',
+        onToggle: (self) => {
+          root.querySelector('.topbar')?.classList.toggle('is-scrolled', self.isActive)
+        },
+      })
+
+      const links = gsap.utils.toArray('.topnav__link')
+      const setActive = (id) => {
+        links.forEach((link) => {
+          const active = link.getAttribute('href') === `#${id}`
+          link.classList.toggle('is-active', active)
+          if (active) link.setAttribute('aria-current', 'true')
+          else link.removeAttribute('aria-current')
+        })
+      }
+
+      gsap.utils.toArray('main section[id], footer[id]').forEach((section) => {
+        ScrollTrigger.create({
+          trigger: section,
+          start: 'top 40%',
+          end: 'bottom 40%',
+          onToggle: (self) => {
+            if (self.isActive) {
+              // El hero y el pie no tienen enlace propio en la navegación.
+              const linked = links.some((link) => link.getAttribute('href') === `#${section.id}`)
+              setActive(linked ? section.id : null)
+            } else if (links.some((link) => link.classList.contains('is-active') && link.getAttribute('href') === `#${section.id}`)) {
+              setActive(null)
+            }
+          },
+        })
+      })
+    }, root)
+
+    const mm = gsap.matchMedia()
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        '.scroll-progress__bar',
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'max',
+            scrub: 0.3,
+          },
+        },
+      )
+
+      const card = root.querySelector('[data-hero="card"]')
+      const floatTween = gsap.to(card, {
+        y: -9,
+        duration: 3.8,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        paused: true,
+      })
+
+      const intro = gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        onComplete: () => floatTween.play(),
+      })
+
+      intro
+        .from('[data-hero="status"]', { y: 16, opacity: 0, duration: 0.5 })
+        .from(
+          '[data-hero="line"]',
+          { yPercent: 118, duration: 0.95, stagger: 0.1, ease: 'power4.out' },
+          '-=0.2',
+        )
+        .from(
+          '[data-hero="fade"]',
+          { y: 18, opacity: 0, duration: 0.6, stagger: 0.07 },
+          '-=0.55',
+        )
+        .from(
+          '[data-hero="card"]',
+          { y: 34, opacity: 0, scale: 0.96, duration: 0.85 },
+          '-=0.75',
+        )
+        .from(
+          '[data-hero="card-item"]',
+          { y: 12, opacity: 0, duration: 0.45, stagger: 0.06 },
+          '-=0.5',
+        )
+
+      gsap.utils.toArray('[data-reveal]').forEach((el) => {
+        gsap.from(el, {
+          y: 32,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        })
+      })
+
+      gsap.utils.toArray('.chips').forEach((list) => {
+        gsap.from(list.children, {
+          y: 10,
+          opacity: 0,
+          duration: 0.4,
+          stagger: 0.035,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: list, start: 'top 95%', once: true },
+        })
+      })
+
+      const marquee = root.querySelector('[data-marquee]')
+      const track = marquee?.querySelector('.marquee__track')
+      if (marquee && track) {
+        const loop = gsap.to(track, {
+          xPercent: -50,
+          duration: 34,
+          ease: 'none',
+          repeat: -1,
+          paused: true,
+        })
+        const slow = () => loop.timeScale(0.25)
+        const normal = () => loop.timeScale(1)
+
+        marquee.addEventListener('pointerenter', slow)
+        marquee.addEventListener('pointerleave', normal)
+        ScrollTrigger.create({
+          trigger: marquee,
+          start: 'top bottom',
+          end: 'bottom top',
+          onEnter: () => loop.play(),
+          onLeave: () => loop.pause(),
+          onEnterBack: () => loop.play(),
+          onLeaveBack: () => loop.pause(),
+        })
+
+        return () => {
+          marquee.removeEventListener('pointerenter', slow)
+          marquee.removeEventListener('pointerleave', normal)
+        }
+      }
+    })
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh())
+    }
+    const refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh())
+
+    return () => {
+      cancelAnimationFrame(refreshFrame)
+      root.removeEventListener('click', onClick)
+      mm.revert()
+      ctx.revert()
+    }
+  }, [])
+
+  // Al cambiar de idioma, un fundido corto del contenido y recálculo de triggers.
+  useLayoutEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false
+      return undefined
+    }
+
+    const main = rootRef.current?.querySelector('main')
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let tween
+
+    if (main && !reduce) {
+      tween = gsap.fromTo(
+        main,
+        { opacity: 0.35, y: 10 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.45,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          onComplete: () => ScrollTrigger.refresh(),
+        },
+      )
+    } else {
+      ScrollTrigger.refresh()
+    }
+
+    return () => {
+      tween?.kill()
+    }
+  }, [lang])
+
   return (
-    <div className="page">
-      <Header lang={lang} onLangChange={setLang} />
+    <div className="app" ref={rootRef}>
+      <Backdrop />
+      <div className="backdrop-veil" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
+      <div className="scroll-progress" aria-hidden="true">
+        <div className="scroll-progress__bar" />
+      </div>
 
-      <main>
-        <Section title={copy.profile}>
-          <p className="profile">{profile.summary[lang]}</p>
-        </Section>
+      <div className="shell">
+        <Header lang={lang} onLangChange={setLang} />
 
-        <Section title={copy.education}>
-          <article className="card education">
-            <div className="education__main">
-              <h3 className="education__institution">{education.institution}</h3>
-              <p className="education__program">{education.program[lang]}</p>
+        <main>
+          <section className="hero" id="inicio" aria-label={profile.name}>
+            <div className="hero__copy">
+              <p className="hero__status" data-hero="status">
+                <span className="status-dot" aria-hidden="true" />
+                {copy.availability}
+              </p>
+
+              <h1 className="hero__title">
+                <span className="hero__line">
+                  <span data-hero="line">Jonathan</span>
+                </span>
+                <span className="hero__line hero__line--accent">
+                  <span data-hero="line">Gaviria Ocampo</span>
+                </span>
+              </h1>
+
+              <p className="hero__role" data-hero="fade">
+                {profile.role[lang]}
+              </p>
+
+              <div className="hero__actions" data-hero="fade">
+                <a className="btn btn--primary" href={profile.contact.email.href}>
+                  <MailIcon size={17} />
+                  <span>{copy.heroCtaPrimary}</span>
+                  <ArrowRightIcon size={17} />
+                </a>
+                <a className="btn btn--ghost" href="#proyectos">
+                  <span>{copy.heroCtaSecondary}</span>
+                  <ArrowDownIcon size={17} />
+                </a>
+              </div>
+
+              <ul className="hero__contact" data-hero="fade">
+                <li>
+                  <a className="contact-link" href={profile.contact.phone.href}>
+                    <PhoneIcon size={16} />
+                    <span>{profile.contact.phone.label}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    className="contact-link"
+                    href={profile.contact.github.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <GitHubIcon size={16} />
+                    <span>{profile.contact.github.label}</span>
+                  </a>
+                </li>
+              </ul>
             </div>
-            <div className="education__meta">
-              <span className="education__period">{education.period[lang]}</span>
-              <span>{education.location}</span>
-              <span className="badge">{education.semester[lang]}</span>
+
+            <aside className="hero-card" data-hero="card" aria-label={copy.cardLabel}>
+              <div className="hero-card__glow" aria-hidden="true" />
+
+              <div className="hero-card__top" data-hero="card-item">
+                <span className="hero-card__mark" aria-hidden="true">
+                  JG
+                </span>
+                <div>
+                  <p className="hero-card__school">{education.institution}</p>
+                  <p className="hero-card__program">{education.program[lang]}</p>
+                </div>
+              </div>
+
+              <div className="hero-card__highlight" data-hero="card-item">
+                <span className="hero-card__spark" aria-hidden="true">
+                  <SparkIcon size={18} />
+                </span>
+                <div>
+                  <p className="hero-card__semester">{education.semester[lang]}</p>
+                  <p className="hero-card__period">{education.period[lang]}</p>
+                </div>
+              </div>
+
+              <ul className="hero-card__meta">
+                <li data-hero="card-item">
+                  <PinIcon size={16} />
+                  <span>{education.location}</span>
+                </li>
+                <li data-hero="card-item">
+                  <GlobeIcon size={16} />
+                  <span>
+                    {copy.cardLanguagesLabel}:{' '}
+                    {languages
+                      .map((language) => `${language.name[lang]} · ${language.level[lang]}`)
+                      .join(' / ')}
+                  </span>
+                </li>
+              </ul>
+            </aside>
+          </section>
+
+          <Section id="perfil" title={copy.profile} icon={<UserIcon size={22} />}>
+            <p className="profile__text" data-reveal>
+              {profile.summary[lang]}
+            </p>
+          </Section>
+
+          <Section id="educacion" title={copy.education} icon={<GraduationIcon size={22} />}>
+            <article className="edu" data-reveal>
+              <span className="edu__mark" aria-hidden="true">
+                <GraduationIcon size={24} />
+              </span>
+              <div className="edu__main">
+                <h3 className="edu__institution">{education.institution}</h3>
+                <p className="edu__program">{education.program[lang]}</p>
+              </div>
+              <div className="edu__meta">
+                <span className="edu__period">{education.period[lang]}</span>
+                <span>{education.location}</span>
+                <span className="badge">{education.semester[lang]}</span>
+              </div>
+            </article>
+          </Section>
+
+          <Section id="proyectos" title={copy.projects} icon={<FolderIcon size={22} />}>
+            <div className="projects">
+              {projects.map((project, index) => (
+                <ProjectCard
+                  key={project.name}
+                  {...project}
+                  lang={lang}
+                  mark={PROJECT_MARKS[index]}
+                />
+              ))}
             </div>
-          </article>
-        </Section>
+          </Section>
 
-        <Section title={copy.projects}>
-          <div className="projects">
-            {projects.map((project) => (
-              <ProjectCard key={project.name} {...project} lang={lang} />
-            ))}
+          <Section id="habilidades" title={copy.skills} icon={<LayersIcon size={22} />}>
+            <div className="skills">
+              {skillGroups.map((group) => (
+                <SkillGroup key={group.label.es} {...group} lang={lang} />
+              ))}
+            </div>
+          </Section>
+
+          <Section id="intereses" title={copy.interests} icon={<CompassIcon size={22} />}>
+            <div data-reveal>
+              <Marquee items={interests[lang]} />
+            </div>
+          </Section>
+
+          <Section id="idiomas" title={copy.languages} icon={<GlobeIcon size={22} />}>
+            <ul className="langs">
+              {languages.map((language) => (
+                <li key={language.name.es} className="lang-card" data-reveal>
+                  <span className="lang-card__icon" aria-hidden="true">
+                    <GlobeIcon size={20} />
+                  </span>
+                  <span className="lang-card__name">{language.name[lang]}</span>
+                  <span className="lang-card__level">{language.level[lang]}</span>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        </main>
+
+        <footer className="footer" id="contacto">
+          <div className="footer__cta" data-reveal>
+            <h2 className="footer__title">
+              {copy.footerTitle.replace(/\?$/, '')}
+              <span>?</span>
+            </h2>
+            <p className="footer__sub">{copy.footerSub}</p>
+            <div className="footer__actions">
+              <a className="btn btn--primary" href={profile.contact.email.href}>
+                <MailIcon size={17} />
+                <span>{profile.contact.email.label}</span>
+                <ArrowRightIcon size={17} />
+              </a>
+              <a
+                className="btn btn--ghost"
+                href={profile.contact.github.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <GitHubIcon size={17} />
+                <span>{profile.contact.github.label}</span>
+              </a>
+            </div>
           </div>
-        </Section>
 
-        <Section title={copy.skills}>
-          <div className="skills">
-            {skillGroups.map((group) => (
-              <SkillGroup key={group.label.es} {...group} lang={lang} />
-            ))}
+          <div className="footer__bottom">
+            <p>
+              © {new Date().getFullYear()} {profile.name}
+            </p>
+            <p>{copy.footerNote}</p>
+            <a className="footer__top" href="#inicio">
+              <span>{copy.backToTop}</span>
+              <ArrowUpIcon size={15} />
+            </a>
           </div>
-        </Section>
-
-        <Section title={copy.interests}>
-          <ul className="chips">
-            {interests[lang].map((item) => (
-              <li key={item} className="chip">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section title={copy.languages}>
-          <ul className="languages">
-            {languages.map((language) => (
-              <li key={language.name.es} className="language">
-                <span className="language__name">{language.name[lang]}</span>
-                <span className="language__level">{language.level}</span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      </main>
-
-      <footer className="footer">
-        <p>
-          © {new Date().getFullYear()} {profile.name}
-        </p>
-      </footer>
+        </footer>
+      </div>
     </div>
   )
 }

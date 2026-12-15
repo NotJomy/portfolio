@@ -162,15 +162,6 @@ export function LayersIcon(props) {
   )
 }
 
-export function CompassIcon(props) {
-  return (
-    <Svg {...props}>
-      <circle cx="12" cy="12" r="10" />
-      <path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z" />
-    </Svg>
-  )
-}
-
 export function PlaneIcon(props) {
   return (
     <Svg {...props}>

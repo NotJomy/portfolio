@@ -105,7 +105,7 @@ components:
 
 La hoja de vida se lee como una mesa de trabajo junto a una ventana al anochecer: un fondo de ciruela casi negro, luces ámbar y durazno que flotan como ventanas lejanas, y una tipografía grande, amable y con carácter que hace que el nombre sea lo primero que se recuerda. El mundo es oscuro, pero no tecnológico: no hay neón azul, ni rejillas de tarjetas grises, ni brillos fríos. La calidez viene de la luz (miel, durazno) y de un contrapunto de menta reservado para el estado profesional y los idiomas.
 
-El movimiento es parte de la atmósfera, no un espectáculo: un campo de luciérnagas WebGL derivando lentamente detrás del contenido, un intro de una sola vez con el nombre que emerge desde su propia línea, revelados suaves al bajar y una marquesina quieta para las áreas de interés. Todo el contenido existe desde el primer render; las animaciones solo lo acompañan y desaparecen por completo con `prefers-reduced-motion`.
+El movimiento es parte de la atmósfera, no un espectáculo: un campo de luciérnagas WebGL derivando lentamente detrás del contenido, un intro de una sola vez con el nombre que emerge desde su propia línea y revelados suaves al bajar. Todo el contenido existe desde el primer render; las animaciones solo lo acompañan y desaparecen por completo con `prefers-reduced-motion`.
 
 El papel es un modo de primera clase: la misma página se imprime en A4 claro, en dos páginas, sin fondo, sin granulación, sin animaciones y sin botones de interfaz. La versión impresa es la que se envía a una postulación; la web es la que se comparte por enlace.
 
@@ -158,10 +158,10 @@ Bricolage aporta el carácter: sus formas ligeramente irregulares hacen que un n
 ## Layout
 
 - **Contenedor:** `.shell` centrado, `max-width: 1180px`, padding lateral de 24px (16px bajo 640px).
-- **Barra superior:** píldora sticky a `top: 14px` (8px en móvil) con marca, navegación de seis anclas, conmutador ES/EN y botón "Descargar PDF". Bajo 960px la navegación se oculta y la marca queda solo con el monograma.
+- **Barra superior:** píldora sticky a `top: 14px` (8px en móvil) con marca, navegación de cuatro anclas, conmutador ES/EN y botón "Descargar PDF". Bajo 960px la navegación se oculta y la marca queda solo con el monograma.
 - **Hero:** dos columnas `minmax(0, 1.45fr) minmax(0, 0.85fr)` con separación `clamp(32px, 5vw, 72px)` y altura mínima `100svh − 96px`. Izquierda: estado, nombre, rol, dos acciones y contacto. Derecha: ficha académica de vidrio cálido. Bajo 960px pasa a una columna.
 - **Ritmo de secciones:** cada sección abre con borde superior fino, `margin-top` y `padding-top` de `clamp(40px, 6vw, 64px)` / `clamp(34px, 5vw, 52px)`, `scroll-margin-top: 96px`. Cabecera con icono en cuadro de 46px y título; el cuerpo respira con `clamp(22px, 3vw, 32px)`.
-- **Rejillas:** proyectos en una columna con viñetas en dos columnas (una bajo 760px); habilidades 2×2 (1 columna bajo 760px); idiomas 2 columnas (1 bajo 640px).
+- **Rejillas:** proyectos en una columna con viñetas en dos columnas (una bajo 760px); habilidades 2×2 (1 columna bajo 760px); perfil con los idiomas en columna lateral (apilados bajo 960px, idiomas en dos columnas y luego una bajo 640px).
 - **Breakpoints:** 1100px (se oculta el texto de marca), 960px (navegación y hero), 760px (proyectos y habilidades), 640px (móvil), 560px y 430px (ajustes de educación y botones).
 - **Impresión:** A4 vertical, márgenes `12mm`, una columna; hero compacto con la ficha en dos columnas, proyectos y habilidades en dos columnas, `break-inside: avoid` en tarjetas. Resultado verificado: 2 páginas.
 
@@ -205,8 +205,6 @@ La profundidad viene de la luz y del vidrio, no de sombras grises: cada tarjeta 
 **Chips** — Cápsulas de 0.8rem, fondo crema al 5.5%, borde al 10%, texto crema suave; hover con fondo miel al 8% y borde miel al 40%.
 
 **ProjectCard** — Tarjeta grande de 30px de radio con tres zonas: cabecera (marca de 54px con avión u tijeras, nombre, descripción de hasta 68ch y enlace "Ver GitHub" hacia el perfil), viñetas en dos columnas separadas por línea, y chips de tecnología. En punteros finos, el foco radial sigue al cursor y la tarjeta se inclina ±1.6° en X/Y con perspectiva de 1100px; al salir vuelve a plano en 0.7s. En táctil o con movimiento reducido no hay inclinación.
-
-**Marquee** — Cinta infinita de áreas de interés con píldoras de vidrio, iconos de destello y máscara de desvanecido lateral; el grupo se duplica con `aria-hidden="true"` y se desplaza con GSAP `xPercent: -50` en 34s lineales; baja a 0.25× con hover (no se pausa) y se pausa fuera de pantalla. Con movimiento reducido se convierte en una lista envuelta sin copia duplicada.
 
 **Footer CTA** — Tarjeta de 30px de radio con resplandor miel central, título "¿Hablamos?" con el signo de interrogación en miel, subtítulo de 46ch, botones de correo y GitHub, y una franja inferior con copyright, nota técnica y "Volver arriba".
 

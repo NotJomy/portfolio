@@ -5,7 +5,7 @@ Hoja de vida bilingüe (ES / EN) de una sola página, con un mundo visual propio
 ## Stack
 
 - **React 18 + Vite 5** (JavaScript, `.jsx`).
-- **GSAP** (`ScrollTrigger`, `ScrollToPlugin`) para el intro del hero, los revelados al hacer scroll, la marquesina de intereses y el desplazamiento suave entre secciones.
+- **GSAP** (`ScrollTrigger`, `ScrollToPlugin`) para el intro del hero, los revelados al hacer scroll y el desplazamiento suave entre secciones.
 - **Three.js** cargado de forma diferida (`import()` dinámico) para el campo de bokeh del fondo; si WebGL no está disponible, queda el degradado CSS.
 - **Fuentes autoalojadas** en `public/fonts/` (Bricolage Grotesque para títulos y Manrope para texto, subsets latin + latin-ext). Sin peticiones a terceros.
 - **CSS propio** con tokens en `src/index.css`, sin framework de estilos.
@@ -35,7 +35,7 @@ Los archivos estáticos quedan en `dist/`. Three.js se separa en su propio chunk
 
 ## Editar el contenido
 
-Todo el texto del CV está centralizado en [`src/data/cv.js`](src/data/cv.js). Ahí puedes actualizar el perfil, la educación, los proyectos, las habilidades, los intereses y los idiomas sin tocar los componentes. Los textos de interfaz (navegación, botones, llamada final) también viven allí, en `sections.es` y `sections.en`.
+Todo el texto del CV está centralizado en [`src/data/cv.js`](src/data/cv.js). Ahí puedes actualizar el perfil, la educación, los proyectos, las habilidades y los idiomas sin tocar los componentes. Los textos de interfaz (navegación, botones, llamada final) también viven allí, en `sections.es` y `sections.en`.
 
 El contenido es bilingüe (español e inglés). Los hechos compartidos —nombre, contacto, tecnologías, instituciones— se escriben una sola vez; solo los textos que cambian de idioma se guardan por locale:
 
@@ -60,7 +60,7 @@ Usa el botón **Descargar PDF** de la barra superior o `Ctrl+P` / `Cmd+P`. La ho
 ## Accesibilidad y movimiento
 
 - El fondo WebGL es decorativo (`aria-hidden`) y se pausa cuando la pestaña no está visible.
-- Con `prefers-reduced-motion: reduce` no se registra ninguna animación GSAP: el hero se muestra completo, el canvas pinta un solo fotograma y la marquesina se convierte en una lista estática.
+- Con `prefers-reduced-motion: reduce` no se registra ninguna animación GSAP: el hero se muestra completo y el canvas pinta un solo fotograma.
 - El idioma activo, el idioma de la página y la etiqueta del conmutador se actualizan con `aria-pressed`, `aria-current` y `lang`.
 - Contraste de texto ≥ 4.5:1, foco visible en miel y tamaños de toque de al menos 34–44 px.
 
@@ -77,7 +77,6 @@ src/
    ├─ Backdrop.jsx         escena Three.js (bokeh con parallax de puntero)
    ├─ Header.jsx           barra superior en píldora
    ├─ LanguageSwitch.jsx   conmutador ES / EN
-   ├─ Marquee.jsx          cinta de áreas de interés
    ├─ ProjectCard.jsx      tarjeta de proyecto con foco e inclinación
    ├─ Section.jsx          cabecera + cuerpo de sección
    ├─ SkillGroup.jsx       grupo de habilidades

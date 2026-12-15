@@ -7,8 +7,6 @@ const NAV = [
   ['education', 'educacion'],
   ['projects', 'proyectos'],
   ['skills', 'habilidades'],
-  ['interests', 'intereses'],
-  ['languages', 'idiomas'],
 ]
 
 export default function Header({ lang, onLangChange }) {

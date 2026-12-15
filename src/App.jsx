@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import Backdrop from './components/Backdrop'
 import Header from './components/Header'
-import Marquee from './components/Marquee'
 import ProjectCard from './components/ProjectCard'
 import Section from './components/Section'
 import SkillGroup from './components/SkillGroup'
@@ -12,7 +11,6 @@ import {
   ArrowDownIcon,
   ArrowRightIcon,
   ArrowUpIcon,
-  CompassIcon,
   FolderIcon,
   GitHubIcon,
   GlobeIcon,
@@ -28,7 +26,6 @@ import {
 } from './components/Icons'
 import {
   education,
-  interests,
   languages,
   profile,
   projects,
@@ -234,37 +231,6 @@ export default function App() {
           scrollTrigger: { trigger: list, start: 'top 95%', once: true },
         })
       })
-
-      const marquee = root.querySelector('[data-marquee]')
-      const track = marquee?.querySelector('.marquee__track')
-      if (marquee && track) {
-        const loop = gsap.to(track, {
-          xPercent: -50,
-          duration: 34,
-          ease: 'none',
-          repeat: -1,
-          paused: true,
-        })
-        const slow = () => loop.timeScale(0.25)
-        const normal = () => loop.timeScale(1)
-
-        marquee.addEventListener('pointerenter', slow)
-        marquee.addEventListener('pointerleave', normal)
-        ScrollTrigger.create({
-          trigger: marquee,
-          start: 'top bottom',
-          end: 'bottom top',
-          onEnter: () => loop.play(),
-          onLeave: () => loop.pause(),
-          onEnterBack: () => loop.play(),
-          onLeaveBack: () => loop.pause(),
-        })
-
-        return () => {
-          marquee.removeEventListener('pointerenter', slow)
-          marquee.removeEventListener('pointerleave', normal)
-        }
-      }
     })
 
     if (document.fonts?.ready) {
@@ -421,9 +387,25 @@ export default function App() {
           </section>
 
           <Section id="perfil" title={copy.profile} icon={<UserIcon size={22} />}>
-            <p className="profile__text" data-reveal>
-              {profile.summary[lang]}
-            </p>
+            <div className="profile">
+              <p className="profile__text" data-reveal>
+                {profile.summary[lang]}
+              </p>
+              <div className="profile__languages" data-reveal>
+                <h3 className="profile__label">{copy.languages}</h3>
+                <ul className="langs">
+                  {languages.map((language) => (
+                    <li key={language.name.es} className="lang-card">
+                      <span className="lang-card__icon" aria-hidden="true">
+                        <GlobeIcon size={20} />
+                      </span>
+                      <span className="lang-card__name">{language.name[lang]}</span>
+                      <span className="lang-card__level">{language.level[lang]}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </Section>
 
           <Section id="educacion" title={copy.education} icon={<GraduationIcon size={22} />}>
@@ -462,26 +444,6 @@ export default function App() {
                 <SkillGroup key={group.label.es} {...group} lang={lang} />
               ))}
             </div>
-          </Section>
-
-          <Section id="intereses" title={copy.interests} icon={<CompassIcon size={22} />}>
-            <div data-reveal>
-              <Marquee items={interests[lang]} />
-            </div>
-          </Section>
-
-          <Section id="idiomas" title={copy.languages} icon={<GlobeIcon size={22} />}>
-            <ul className="langs">
-              {languages.map((language) => (
-                <li key={language.name.es} className="lang-card" data-reveal>
-                  <span className="lang-card__icon" aria-hidden="true">
-                    <GlobeIcon size={20} />
-                  </span>
-                  <span className="lang-card__name">{language.name[lang]}</span>
-                  <span className="lang-card__level">{language.level[lang]}</span>
-                </li>
-              ))}
-            </ul>
           </Section>
         </main>
 

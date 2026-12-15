@@ -24,7 +24,7 @@ Se comparte por enlace en postulaciones, correos, el perfil de GitHub (github.co
 
 ## Capabilities and Constraints
 
-- Página única con secciones: Perfil, Educación, Proyectos académicos, Habilidades, Áreas de interés e Idiomas; encabezado con nombre, rol y contacto (teléfono, correo, GitHub).
+- Página única con secciones: Perfil (con los idiomas integrados), Educación, Proyectos académicos y Habilidades; encabezado con nombre, rol y contacto (teléfono, correo, GitHub).
 - Construida con React 18 + Vite; el contenido vive centralizado en `src/data/cv.js` y debe seguir editándose sin tocar componentes.
 - Tema oscuro en pantalla y hoja de estilos de impresión clara optimizada para A4.
 - Versión bilingüe español + inglés implementada como conmutador ES/EN en el encabezado, con preferencia recordada en el navegador y URL compartible (`?lang=en`); el texto en inglés queda pendiente de revisión por el autor.

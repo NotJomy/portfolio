@@ -783,6 +783,13 @@ main {
 
 /* Perfil */
 
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+
 .profile__text {
   max-width: 68ch;
   color: #efe4d8;
@@ -792,6 +799,26 @@ main {
   letter-spacing: -0.01em;
   line-height: 1.52;
   text-wrap: pretty;
+}
+
+.profile__languages {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.profile__label {
+  color: var(--honey);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.profile__languages .langs {
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 
 /* Educación */
@@ -1070,50 +1097,6 @@ main {
   margin-top: 0;
 }
 
-/* Intereses: marquesina */
-
-.marquee {
-  position: relative;
-  overflow: hidden;
-  padding: 6px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-}
-
-.marquee__track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-
-.marquee__group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  padding-right: 12px;
-}
-
-.marquee__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 20px;
-  background: rgba(30, 23, 40, 0.66);
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  color: var(--cream);
-  font-family: var(--font-display);
-  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.marquee__item svg {
-  flex: none;
-  color: var(--honey);
-}
-
 /* Idiomas */
 
 .langs {
@@ -1271,6 +1254,15 @@ main {
   .hero-card {
     max-width: 480px;
   }
+
+  .profile {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .profile__languages .langs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 760px) {
@@ -1345,7 +1337,8 @@ main {
     text-align: left;
   }
 
-  .langs {
+  .langs,
+  .profile__languages .langs {
     grid-template-columns: 1fr;
   }
 
@@ -1409,26 +1402,6 @@ main {
   .scroll-progress {
     display: none;
   }
-
-  .marquee {
-    overflow: visible;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .marquee__track {
-    width: auto;
-    transform: none !important;
-  }
-
-  .marquee__group {
-    flex-wrap: wrap;
-    padding-right: 0;
-  }
-
-  .marquee__group[aria-hidden='true'] {
-    display: none;
-  }
 }
 
 /* Impresión: versión clara en A4 (dos páginas) */
@@ -1470,8 +1443,7 @@ main {
 
   [data-hero],
   [data-reveal],
-  .chips > *,
-  .marquee__track {
+  .chips > * {
     opacity: 1 !important;
     transform: none !important;
     visibility: visible !important;
@@ -1655,11 +1627,31 @@ main {
     font-size: 14pt;
   }
 
+  .profile {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 8pt 16pt;
+    align-items: start;
+  }
+
   .profile__text {
     max-width: none;
     color: #222;
     font-size: 10.5pt;
     line-height: 1.45;
+  }
+
+  .profile__languages {
+    gap: 4pt;
+  }
+
+  .profile__label {
+    color: #1f4fa3;
+    font-size: 7.5pt;
+  }
+
+  .profile__languages .langs {
+    grid-template-columns: 1fr;
+    gap: 4pt;
   }
 
   .edu,
@@ -1828,42 +1820,6 @@ main {
     margin-bottom: 4pt;
     color: #1f4fa3;
     font-size: 7.5pt;
-  }
-
-  /* Intereses */
-
-  .marquee {
-    overflow: visible;
-    padding: 0;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .marquee__track {
-    display: block;
-    width: auto;
-  }
-
-  .marquee__group {
-    flex-wrap: wrap;
-    gap: 3pt;
-    padding-right: 0;
-  }
-
-  .marquee__group[aria-hidden='true'] {
-    display: none;
-  }
-
-  .marquee__item {
-    padding: 2.5pt 8pt;
-    background: #fff;
-    border: 1px solid #bbb;
-    color: #222;
-    font-size: 8.8pt;
-  }
-
-  .marquee__item svg {
-    color: #1f4fa3;
   }
 
   /* Idiomas */

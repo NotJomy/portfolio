@@ -129,23 +129,6 @@ export const skillGroups = [
   },
 ];
 
-export const interests = {
-  es: [
-    "Inteligencia Artificial",
-    "Machine Learning",
-    "Desarrollo de Software",
-    "Ciencia de Datos",
-    "Ingeniería de Software",
-  ],
-  en: [
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Software Development",
-    "Data Science",
-    "Software Engineering",
-  ],
-};
-
 export const languages = [
   {
     name: { es: "Español", en: "Spanish" },
@@ -164,15 +147,12 @@ export const sections = {
       education: "Educación",
       projects: "Proyectos",
       skills: "Habilidades",
-      interests: "Intereses",
-      languages: "Idiomas",
     },
     menuLabel: "Secciones del CV",
     profile: "Perfil",
     education: "Educación",
     projects: "Proyectos académicos",
     skills: "Habilidades",
-    interests: "Áreas de interés",
     languages: "Idiomas",
     languageSwitch: "Idioma",
     availability: "En búsqueda de prácticas profesionales",
@@ -197,15 +177,12 @@ export const sections = {
       education: "Education",
       projects: "Projects",
       skills: "Skills",
-      interests: "Interests",
-      languages: "Languages",
     },
     menuLabel: "CV sections",
     profile: "Profile",
     education: "Education",
     projects: "Academic projects",
     skills: "Skills",
-    interests: "Areas of interest",
     languages: "Languages",
     languageSwitch: "Language",
     availability: "Looking for an internship",

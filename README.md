@@ -40,7 +40,7 @@ Todo el texto del CV está centralizado en [`src/data/cv.js`](src/data/cv.js). A
 El contenido es bilingüe (español e inglés). Los hechos compartidos —nombre, contacto, tecnologías, instituciones— se escriben una sola vez; solo los textos que cambian de idioma se guardan por locale:
 
 ```js
-role: { es: "Estudiante de Ingeniería…", en: "Systems and Computer Engineering Student" }
+role: { es: "Ingeniero en Sistemas y Computación", en: "Systems and Computer Engineering Graduate" }
 ```
 
 ## Idioma
@@ -53,16 +53,25 @@ https://tu-dominio/?lang=en
 
 Sin parámetro, la página abre en español (o en el último idioma guardado en ese navegador).
 
-## Exportar a PDF
+## CV en PDF e impresión
 
-Usa el botón **Descargar PDF** de la barra superior o `Ctrl+P` / `Cmd+P`. La hoja de estilos incluye una versión clara optimizada para A4 con márgenes de 12 mm: oculta el fondo, el grano, la navegación y las llamadas a la acción, y reorganiza el contenido en dos páginas. Se imprime el idioma que esté activo. En el diálogo del navegador elige "Guardar como PDF" y activa "Gráficos de fondo" si quieres conservar los bordes y fondos suaves de las tarjetas.
+El botón **Ver CV en PDF** de la barra superior abre en una pestaña nueva el PDF estático del idioma activo:
+
+- `public/cv/CV_Jonathan_Gaviria_ES.pdf` (español)
+- `public/cv/CV_Jonathan_Gaviria_EN.pdf` (inglés)
+
+Para actualizar el CV, reemplaza esos dos archivos; las rutas viven en `profile.cv` dentro de `src/data/cv.js`.
+
+La página también incluye una hoja de estilos de impresión clara optimizada para A4 con márgenes de 12 mm (útil con `Ctrl+P` / `Cmd+P`): oculta el fondo, el grano, la navegación y las llamadas a la acción, y reorganiza el contenido en dos páginas. Se imprime el idioma que esté activo. En el diálogo del navegador elige "Guardar como PDF" y activa "Gráficos de fondo" si quieres conservar los bordes y fondos suaves de las tarjetas.
 
 ## Accesibilidad y movimiento
 
 - El fondo WebGL es decorativo (`aria-hidden`) y se pausa cuando la pestaña no está visible.
 - Con `prefers-reduced-motion: reduce` no se registra ninguna animación GSAP: el hero se muestra completo y el canvas pinta un solo fotograma.
 - El idioma activo, el idioma de la página y la etiqueta del conmutador se actualizan con `aria-pressed`, `aria-current` y `lang`.
-- Contraste de texto ≥ 4.5:1, foco visible en miel y tamaños de toque de al menos 34–44 px.
+- Un enlace "Saltar al contenido" es el primer elemento tabulable y mueve el foco a `<main>`.
+- En móvil la navegación de secciones pasa a una segunda fila desplazable dentro de la barra superior, y los controles táctiles miden al menos 44 px de alto.
+- Contraste de texto ≥ 4.5:1 y foco visible en miel.
 
 ## Estructura
 
@@ -75,14 +84,17 @@ src/
 │  └─ cv.js                contenido bilingüe y textos de interfaz
 └─ components/
    ├─ Backdrop.jsx         escena Three.js (bokeh con parallax de puntero)
-   ├─ Header.jsx           barra superior en píldora
+   ├─ Header.jsx           barra superior en píldora (navegación, idioma y CV en PDF)
    ├─ LanguageSwitch.jsx   conmutador ES / EN
    ├─ ProjectCard.jsx      tarjeta de proyecto con foco e inclinación
    ├─ Section.jsx          cabecera + cuerpo de sección
    ├─ SkillGroup.jsx       grupo de habilidades
    └─ Icons.jsx            iconografía SVG propia
 public/
-└─ fonts/                  Bricolage Grotesque + Manrope (woff2)
+├─ cv/                     CV en PDF (ES y EN)
+├─ fonts/                  Bricolage Grotesque + Manrope (woff2)
+├─ og-cover.png            imagen de vista previa 1200×630 para compartir enlaces
+└─ favicon.svg
 DESIGN.md                  sistema visual (tokens, componentes, reglas)
 PRODUCT.md                 propósito, usuarios y principios del producto
 ```

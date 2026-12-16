@@ -1,5 +1,5 @@
 import { profile, sections } from '../data/cv'
-import { DownloadIcon } from './Icons'
+import { ArrowUpRightIcon } from './Icons'
 import LanguageSwitch from './LanguageSwitch'
 
 const NAV = [
@@ -40,15 +40,16 @@ export default function Header({ lang, onLangChange }) {
             onChange={onLangChange}
             label={copy.languageSwitch}
           />
-          <button
-            type="button"
+          <a
             className="btn btn--pill"
-            onClick={() => window.print()}
-            aria-label={copy.printAria}
+            href={profile.cv[lang]}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={copy.viewCvAria}
           >
-            <DownloadIcon size={16} />
-            <span className="btn__label">{copy.downloadPdf}</span>
-          </button>
+            <ArrowUpRightIcon size={16} />
+            <span className="btn__label">{copy.viewCv}</span>
+          </a>
         </div>
       </div>
     </header>

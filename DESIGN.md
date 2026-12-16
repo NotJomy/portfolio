@@ -125,7 +125,7 @@ Paleta de noche cálida: suelos ciruela, tinta crema para leer, luz de miel y du
 - **Durazno de ventana** (`#ff8f73`): extremo cálido de los degradados de acción y del punto de las viñetas de proyecto.
 
 ### Secondary
-- **Menta de estado** (`#8fe0c8`): solo en la píldora "En búsqueda de prácticas profesionales", en el icono de las tarjetas de idioma y en el extremo frío de la barra de progreso. Nunca se usa como color de texto de cuerpo.
+- **Menta de estado** (`#8fe0c8`): solo en la píldora de estado ("Graduado · diciembre 2026") y en la etiqueta "Proyecto en equipo", en el icono de las tarjetas de idioma y en el extremo frío de la barra de progreso. Nunca se usa como color de texto de cuerpo.
 
 ### Neutral
 - **Ciruela tinta** (`#0d0a12`): suelo de la página y `theme-color`.
@@ -150,7 +150,7 @@ Bricolage aporta el carácter: sus formas ligeramente irregulares hacen que un n
 ### Hierarchy
 - **Display** (Bricolage 700, `clamp(3.1rem, 8.8vw, 6.6rem)`, 0.94, −0.035em): solo el nombre en el hero. "Jonathan" en crema; "Gaviria Ocampo" en miel, en una línea por palabra a ancho completo (tres líneas en escritorio y móvil).
 - **Headline** (Bricolage 600, `clamp(1.7rem, 3.4vw, 2.35rem)`, 1.1, −0.025em): títulos de sección e "¿Hablamos?" del pie en tamaño `clamp(2.4rem, 6.4vw, 4.4rem)`.
-- **Title** (Bricolage 600, `clamp(1.3rem, 2.2vw, 1.6rem)`, 1.25, −0.02em): institución, nombres de proyecto, semestre de la ficha.
+- **Title** (Bricolage 600, `clamp(1.3rem, 2.2vw, 1.6rem)`, 1.25, −0.02em): institución, nombres de proyecto, estado de la ficha.
 - **Lead** (Bricolage 400, `clamp(1.22rem, 2.1vw, 1.62rem)`, 1.52, máximo 68ch): párrafo de perfil; se lee como una entradilla, no como un muro de texto.
 - **Body** (Manrope 400, 1rem, 1.65): descripciones de proyecto, viñetas (0.93rem, 1.6), texto del pie. Medida máxima 65–75ch.
 - **Label** (Manrope 700, 0.76rem, 0.14em, mayúsculas): solo etiquetas de grupo de habilidades. No se usan eyebrows sobre los títulos de sección.
@@ -158,8 +158,8 @@ Bricolage aporta el carácter: sus formas ligeramente irregulares hacen que un n
 ## Layout
 
 - **Contenedor:** `.shell` centrado, `max-width: 1180px`, padding lateral de 24px (16px bajo 640px).
-- **Barra superior:** píldora sticky a `top: 14px` (8px en móvil) con marca, navegación de cuatro anclas, conmutador ES/EN y botón "Descargar PDF". Bajo 960px la navegación se oculta y la marca queda solo con el monograma.
-- **Hero:** dos columnas `minmax(0, 1.45fr) minmax(0, 0.85fr)` con separación `clamp(32px, 5vw, 72px)` y altura mínima `100svh − 96px`. Izquierda: estado, nombre, rol, dos acciones y contacto. Derecha: ficha académica de vidrio cálido. Bajo 960px pasa a una columna.
+- **Barra superior:** píldora sticky a `top: 14px` (8px en móvil) con marca, navegación de cuatro anclas, conmutador ES/EN y botón "Ver CV en PDF" (abre el PDF estático en una pestaña nueva). Bajo 960px la navegación pasa a una segunda fila desplazable dentro de la barra y todos los objetivos táctiles alcanzan 44px de alto; bajo 1100px la marca queda solo con el monograma.
+- **Hero:** dos columnas `minmax(0, 1.45fr) minmax(0, 0.85fr)` con separación `clamp(32px, 5vw, 72px)` y altura mínima `100svh − 96px`. Izquierda: estado, nombre, rol, línea de foco, dos acciones y contacto. Derecha: ficha académica de vidrio cálido. Bajo 960px pasa a una columna.
 - **Ritmo de secciones:** cada sección abre con borde superior fino, `margin-top` y `padding-top` de `clamp(40px, 6vw, 64px)` / `clamp(34px, 5vw, 52px)`, `scroll-margin-top: 96px`. Cabecera con icono en cuadro de 46px y título; el cuerpo respira con `clamp(22px, 3vw, 32px)`.
 - **Rejillas:** proyectos en una columna con viñetas en dos columnas (una bajo 760px); habilidades 2×2 (1 columna bajo 760px); perfil con los idiomas en columna lateral (apilados bajo 960px, idiomas en dos columnas y luego una bajo 640px).
 - **Breakpoints:** 1100px (se oculta el texto de marca), 960px (navegación y hero), 760px (proyectos y habilidades), 640px (móvil), 560px y 430px (ajustes de educación y botones).
@@ -191,20 +191,20 @@ La profundidad viene de la luz y del vidrio, no de sombras grises: cada tarjeta 
 **Buttons** — "Una acción, una luz". Píldoras con icono de 17px, `gap: 9px`, `padding: 13px 22px`, Manrope 600 0.95rem, `transition` de 0.25s.
 - Primario (`.btn--primary`): degradado miel→durazno, texto `#2a1608`, sombra cálida; hover eleva 2px y aumenta el resplandor; active vuelve a 0.
 - Fantasma (`.btn--ghost`): crema al 4% de fondo, borde translúcido; hover al 9% con borde miel al 45% y elevación de 2px.
-- Píldora (`.btn--pill`): solo en la barra superior, fondo miel al 12%, texto miel, 0.8rem; bajo 430px se oculta la etiqueta y queda el icono.
+- Píldora (`.btn--pill`): solo en la barra superior, fondo miel al 12%, texto miel, 0.8rem; es un enlace al PDF en pestaña nueva. Bajo 430px se oculta la etiqueta, queda el icono y el área táctil mínima es de 44px.
 - Foco: `outline: 2px solid var(--honey)` con `outline-offset: 3px` en todos los elementos.
 
-**Language switch** — Conmutador segmentado de dos botones (ES / EN) dentro de una cápsula con fondo crema al 6%; cada opción tiene `min-height: 34px`, `aria-pressed` y etiqueta accesible ("Español (ES)", "English (EN)"). La opción activa toma el degradado cálido y texto oscuro.
+**Language switch** — Conmutador segmentado de dos botones (ES / EN) dentro de una cápsula con fondo crema al 6%; cada opción tiene `min-height: 34px` en escritorio y 44px en móvil, `aria-pressed` y etiqueta accesible ("Español (ES)", "English (EN)"). La opción activa toma el degradado cálido y texto oscuro.
 
-**Topbar & navigation** — Píldora de vidrio con blur(18px), marca con monograma "JG" circular en degradado cálido, nombre y rol (el rol se trunca con elipsis); enlaces de 0.84rem que pasan de malva a crema en hover; el enlace activo (según ScrollTrigger al 40% del viewport) lleva un punto miel de 4px con resplandor y `aria-current="true"`. El hero y el pie no marcan ningún enlace.
+**Topbar & navigation** — Píldora de vidrio con blur(18px), marca con monograma "JG" circular en degradado cálido, nombre y rol (hasta 320px de ancho); enlaces de 0.84rem que pasan de malva a crema en hover; el enlace activo (según ScrollTrigger al 40% del viewport) lleva un punto miel de 4px con resplandor y `aria-current="true"`. El hero y el pie no marcan ningún enlace. Un enlace de salto oculto hasta recibir foco es el primer elemento tabulable.
 
-**Hero card (ficha académica)** — Tarjeta de vidrio cálido con degradado de ciruela a durazno oscuro; cabecera con monograma "JG" en cuadro de 54px y datos de la universidad; bloque destacado con semilla/icono de destello, semestre y período; pie separado por línea con ubicación e idiomas. Flota ±9px en un ciclo de 3.8s cuando termina el intro.
+**Hero card (ficha académica)** — Tarjeta de vidrio cálido con degradado de ciruela a durazno oscuro; cabecera con monograma "JG" en cuadro de 54px y datos de la universidad; bloque destacado con semilla/icono de destello, estado y período; pie separado por línea con ubicación, la certificación de The University of Tokyo e idiomas. Flota ±9px en un ciclo de 3.8s cuando termina el intro.
 
 **Section & SkillGroup** — Cabecera con icono en cuadro de 18px de radio y título Bricolage; cuerpo libre. Los grupos de habilidades son tarjetas de vidrio con etiqueta en mayúsculas miel y chips.
 
 **Chips** — Cápsulas de 0.8rem, fondo crema al 5.5%, borde al 10%, texto crema suave; hover con fondo miel al 8% y borde miel al 40%.
 
-**ProjectCard** — Tarjeta grande de 30px de radio con tres zonas: cabecera (marca de 54px con avión u tijeras, nombre, descripción de hasta 68ch y enlace "Ver GitHub" hacia el perfil), viñetas en dos columnas separadas por línea, y chips de tecnología. En punteros finos, el foco radial sigue al cursor y la tarjeta se inclina ±1.6° en X/Y con perspectiva de 1100px; al salir vuelve a plano en 0.7s. En táctil o con movimiento reducido no hay inclinación.
+**ProjectCard** — Tarjeta grande de 30px de radio con tres zonas: cabecera (marca de 54px con avión u tijeras, nombre, etiqueta "Proyecto en equipo", descripción de hasta 68ch y enlace "Ver repositorio" hacia el repositorio del proyecto), viñetas en dos columnas separadas por línea, y chips de tecnología. En punteros finos, el foco radial sigue al cursor y la tarjeta se inclina ±1.6° en X/Y con perspectiva de 1100px; al salir vuelve a plano en 0.7s. En táctil o con movimiento reducido no hay inclinación.
 
 **Footer CTA** — Tarjeta de 30px de radio con resplandor miel central, título "¿Hablamos?" con el signo de interrogación en miel, subtítulo de 46ch, botones de correo y GitHub, y una franja inferior con copyright, nota técnica y "Volver arriba".
 

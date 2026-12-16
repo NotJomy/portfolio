@@ -220,6 +220,31 @@ button {
   padding: 0 24px;
 }
 
+/* Enlace de salto: fuera de pantalla hasta recibir foco */
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #ffc684, #ff9a72);
+  border-radius: 999px;
+  box-shadow: 0 14px 34px -14px rgba(255, 154, 114, 0.75);
+  color: #2a1608;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+#contenido:focus {
+  outline: none;
+}
+
 /* Barra superior */
 
 .topbar {
@@ -300,7 +325,7 @@ button {
 }
 
 .brand__role {
-  max-width: 230px;
+  max-width: 320px;
   overflow: hidden;
   color: var(--muted);
   font-size: 0.7rem;
@@ -567,6 +592,16 @@ button {
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.hero__focus {
+  margin-top: 12px;
+  color: var(--honey);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
 }
 
 .hero__actions {
@@ -823,6 +858,11 @@ main {
 
 /* Educación */
 
+.edu-list {
+  display: grid;
+  gap: 16px;
+}
+
 .edu {
   display: flex;
   flex-wrap: wrap;
@@ -868,6 +908,15 @@ main {
   margin-top: 6px;
   color: var(--cream-soft);
   font-size: 1rem;
+}
+
+.edu__detail {
+  max-width: 62ch;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .edu__meta {
@@ -962,6 +1011,13 @@ main {
   color: var(--honey);
 }
 
+.project__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
 .project__name {
   color: var(--cream);
   font-family: var(--font-display);
@@ -971,12 +1027,27 @@ main {
   line-height: 1.1;
 }
 
+.project__team {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  background: rgba(143, 224, 200, 0.08);
+  border: 1px solid rgba(143, 224, 200, 0.24);
+  border-radius: 999px;
+  color: #c9f3e6;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
 .project__desc {
   max-width: 68ch;
   margin-top: 8px;
   color: var(--muted);
   font-size: 0.96rem;
   line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .project__link {
@@ -1018,6 +1089,7 @@ main {
   color: var(--cream-soft);
   font-size: 0.93rem;
   line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .project__bullets li::before {
@@ -1240,8 +1312,61 @@ main {
 }
 
 @media (max-width: 960px) {
+  /* La navegación pasa a una segunda fila desplazable dentro de la barra */
+  .topbar__inner {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    border-radius: 26px;
+  }
+
   .topnav {
+    order: 3;
+    flex-basis: 100%;
+    gap: 4px;
+    margin: 0;
+    padding: 6px 4px 2px;
+    overflow-x: auto;
+    border-top: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+
+  .topnav::-webkit-scrollbar {
     display: none;
+  }
+
+  .topnav__link {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  .topnav__link.is-active::after {
+    bottom: 6px;
+  }
+
+  /* Objetivos táctiles cómodos (≥ 44 px) en la barra y los enlaces */
+  .brand {
+    min-height: 44px;
+  }
+
+  .lang-switch {
+    gap: 4px;
+  }
+
+  .lang-switch__option {
+    min-width: 42px;
+    min-height: 44px;
+  }
+
+  .btn--pill {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .project__link {
+    min-height: 44px;
   }
 
   .hero {
@@ -1346,6 +1471,19 @@ main {
     padding: 18px 20px;
   }
 
+  .hero__contact {
+    gap: 4px 22px;
+  }
+
+  .contact-link {
+    min-height: 44px;
+  }
+
+  .footer__top {
+    min-height: 44px;
+    padding: 0 8px;
+  }
+
   .footer__bottom {
     justify-content: center;
     text-align: center;
@@ -1368,8 +1506,8 @@ main {
   }
 
   .btn--pill {
-    min-width: 36px;
-    min-height: 36px;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .hero__actions .btn {
@@ -1429,6 +1567,7 @@ main {
   .grain,
   .scroll-progress,
   .topbar,
+  .skip-link,
   .footer__cta,
   .footer__top {
     display: none !important;
@@ -1509,6 +1648,13 @@ main {
 
   .hero__actions {
     display: none;
+  }
+
+  .hero__focus {
+    margin-top: 1.5pt;
+    color: #333;
+    font-size: 8.8pt;
+    font-weight: 600;
   }
 
   .btn {
@@ -1665,12 +1811,23 @@ main {
     backdrop-filter: none;
   }
 
+  .edu-list {
+    gap: 5pt;
+  }
+
   .edu {
     flex-wrap: nowrap;
     gap: 10pt;
     padding: 9pt 11pt;
     border-radius: 7pt;
     break-inside: avoid;
+  }
+
+  .edu__detail {
+    margin-top: 1pt;
+    color: #333;
+    font-size: 8.8pt;
+    line-height: 1.4;
   }
 
   .edu__mark {
@@ -1749,6 +1906,18 @@ main {
   .project__name {
     color: #111;
     font-size: 12.5pt;
+  }
+
+  .project__title-row {
+    gap: 3pt 6pt;
+  }
+
+  .project__team {
+    padding: 1pt 5pt;
+    background: #eef4ff;
+    border-color: #c7dbff;
+    color: #1f4fa3;
+    font-size: 7.2pt;
   }
 
   .project__desc {

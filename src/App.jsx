@@ -56,6 +56,7 @@ function readInitialLang() {
 export default function App() {
   const [lang, setLang] = useState(readInitialLang)
   const copy = sections[lang]
+  const [degree, certificate] = education
   const rootRef = useRef(null)
   const firstRender = useRef(true)
 
@@ -93,6 +94,8 @@ export default function App() {
     const onClick = (event) => {
       const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null
       if (!link || !root.contains(link)) return
+      // El enlace de salto usa la navegación nativa para mover el foco.
+      if (link.classList.contains('skip-link')) return
 
       const href = link.getAttribute('href')
       if (!href || href === '#') return
@@ -101,7 +104,7 @@ export default function App() {
       if (!target) return
 
       event.preventDefault()
-      const offset = window.innerWidth > 940 ? 100 : 88
+      const offset = (root.querySelector('.topbar')?.offsetHeight ?? 88) + 14
       const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset)
 
       if (reduceQuery.matches) {
@@ -281,6 +284,9 @@ export default function App() {
 
   return (
     <div className="app" ref={rootRef}>
+      <a className="skip-link" href="#contenido">
+        {copy.skipToContent}
+      </a>
       <Backdrop />
       <div className="backdrop-veil" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
@@ -291,12 +297,12 @@ export default function App() {
       <div className="shell">
         <Header lang={lang} onLangChange={setLang} />
 
-        <main>
+        <main id="contenido" tabIndex={-1}>
           <section className="hero" id="inicio" aria-label={profile.name}>
             <div className="hero__copy">
               <p className="hero__status" data-hero="status">
                 <span className="status-dot" aria-hidden="true" />
-                {copy.availability}
+                {copy.status}
               </p>
 
               <h1 className="hero__title">
@@ -310,6 +316,10 @@ export default function App() {
 
               <p className="hero__role" data-hero="fade">
                 {profile.role[lang]}
+              </p>
+
+              <p className="hero__focus" data-hero="fade">
+                {profile.focus[lang]}
               </p>
 
               <div className="hero__actions" data-hero="fade">
@@ -353,8 +363,8 @@ export default function App() {
                   JG
                 </span>
                 <div>
-                  <p className="hero-card__school">{education.institution}</p>
-                  <p className="hero-card__program">{education.program[lang]}</p>
+                  <p className="hero-card__school">{degree.institution}</p>
+                  <p className="hero-card__program">{degree.program[lang]}</p>
                 </div>
               </div>
 
@@ -363,15 +373,22 @@ export default function App() {
                   <SparkIcon size={18} />
                 </span>
                 <div>
-                  <p className="hero-card__semester">{education.semester[lang]}</p>
-                  <p className="hero-card__period">{education.period[lang]}</p>
+                  <p className="hero-card__semester">{degree.status[lang]}</p>
+                  <p className="hero-card__period">{degree.period[lang]}</p>
                 </div>
               </div>
 
               <ul className="hero-card__meta">
                 <li data-hero="card-item">
                   <PinIcon size={16} />
-                  <span>{education.location}</span>
+                  <span>{degree.location}</span>
+                </li>
+                <li data-hero="card-item">
+                  <GraduationIcon size={16} />
+                  <span>
+                    {certificate.institution} · {certificate.program[lang]} ·{' '}
+                    {certificate.period[lang]}
+                  </span>
                 </li>
                 <li data-hero="card-item">
                   <GlobeIcon size={16} />
@@ -409,20 +426,30 @@ export default function App() {
           </Section>
 
           <Section id="educacion" title={copy.education} icon={<GraduationIcon size={22} />}>
-            <article className="edu" data-reveal>
-              <span className="edu__mark" aria-hidden="true">
-                <GraduationIcon size={24} />
-              </span>
-              <div className="edu__main">
-                <h3 className="edu__institution">{education.institution}</h3>
-                <p className="edu__program">{education.program[lang]}</p>
-              </div>
-              <div className="edu__meta">
-                <span className="edu__period">{education.period[lang]}</span>
-                <span>{education.location}</span>
-                <span className="badge">{education.semester[lang]}</span>
-              </div>
-            </article>
+            <div className="edu-list">
+              {education.map((entry) => (
+                <article key={entry.id} className="edu" data-reveal>
+                  <span className="edu__mark" aria-hidden="true">
+                    <GraduationIcon size={24} />
+                  </span>
+                  <div className="edu__main">
+                    <h3 className="edu__institution">{entry.institution}</h3>
+                    <p className="edu__program">{entry.program[lang]}</p>
+                    {entry.detail && (
+                      <p className="edu__detail">{entry.detail[lang]}</p>
+                    )}
+                  </div>
+                  <div className="edu__meta">
+                    <span className="edu__period">{entry.period[lang]}</span>
+                    <span>{entry.location}</span>
+                    {entry.status && (
+                      <span className="badge">{entry.status[lang]}</span>
+                    )}
+                    {entry.badge && <span className="badge">{entry.badge[lang]}</span>}
+                  </div>
+                </article>
+              ))}
+            </div>
           </Section>
 
           <Section id="proyectos" title={copy.projects} icon={<FolderIcon size={22} />}>

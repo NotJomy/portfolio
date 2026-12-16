@@ -1,9 +1,18 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
-import { profile, sections } from '../data/cv'
+import { sections } from '../data/cv'
 import { ArrowUpRightIcon, GitHubIcon } from './Icons'
 
-export default function ProjectCard({ name, description, bullets, tech, lang, mark }) {
+export default function ProjectCard({
+  name,
+  href,
+  team,
+  description,
+  bullets,
+  tech,
+  lang,
+  mark,
+}) {
   const cardRef = useRef(null)
   const copy = sections[lang]
 
@@ -54,12 +63,15 @@ export default function ProjectCard({ name, description, bullets, tech, lang, ma
           {mark}
         </span>
         <div className="project__heading">
-          <h3 className="project__name">{name}</h3>
+          <div className="project__title-row">
+            <h3 className="project__name">{name}</h3>
+            {team && <span className="project__team">{copy.teamProject}</span>}
+          </div>
           <p className="project__desc">{description[lang]}</p>
         </div>
         <a
           className="project__link"
-          href={profile.contact.github.href}
+          href={href}
           target="_blank"
           rel="noreferrer"
           aria-label={`${copy.viewGithub} — ${name}`}
